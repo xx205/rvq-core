@@ -1,0 +1,6 @@
+# Normalize line endings
+* text=auto
+
+# Preserve LF for shell scripts
+*.sh text eol=lf
+

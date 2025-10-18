@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rvq-core"
+version = "0.1.0"
+description = "Residual Vector Quantization audio autoencoder and training utilities"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+dependencies = [
+  "torch>=2.1.0",
+  "numpy>=1.23",
+  "librosa>=0.10",
+  "accelerate>=0.27",
+  "tensorboard>=2.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/xx205/rvq-core"
+Repository = "https://github.com/xx205/rvq-core"
+
+[project.scripts]
+rvq-train = "tools.train:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["rvq_core", "tools"]
+
+[tool.hatch.build.targets.sdist]
+include = ["rvq_core", "tools", "README.md", "LICENSE"]
+
